@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(config|config\.sample|setup)\.php$|\.(sql|md|csv|log)$">
+  Require all denied
+</FilesMatch>

@@ -1,0 +1,8 @@
+<div class="grid gap-6 lg:grid-cols-2">
+<form method="post" enctype="multipart/form-data" class="card js-form space-y-4 p-6" novalidate><?= csrf_field() ?><input type="hidden" name="action" value="save_org"><h2 class="font-semibold">Organization</h2>
+<?php foreach ([['company_name', 'Company name', 'required'], ['company_email', 'Billing email', 'required|email'], ['gstin', 'GSTIN (India only, optional)', 'gstin'], ['state_code', 'GST state code (India only, optional)', 'number']] as [$n, $l, $r]): ?><?= field($n, $l, $r, 'text', 'value="' . e($org[$n]) . '"') ?><?php endforeach; ?>
+<div><?php if ($org['company_logo']): ?><img src="<?= e(logo_url($org['company_logo'])) ?>" alt="Current logo" class="mb-2 h-14 rounded border p-1"><?php endif; ?><?= field('logo', 'Logo (PNG, JPG or WebP, max 2 MB)', 'file', 'file', 'accept="image/png,image/jpeg,image/webp"') ?></div>
+<button class="btn btn-p">Save organization</button></form>
+<form method="post" class="card js-form space-y-4 p-6" novalidate><?= csrf_field() ?><input type="hidden" name="action" value="save_account"><h2 class="font-semibold">My account</h2>
+<?= field('full_name', 'Full name', 'required', 'text', 'value="' . e($admin['full_name']) . '"') ?><?= field('email', 'Email (used for password reset)', 'required|email', 'text', 'value="' . e($admin['email']) . '"') ?>
+<?= field('password', 'New password (leave blank to keep)', 'min:8', 'password', 'autocomplete="new-password"') ?><?= field('confirm', 'Confirm new password', 'match:password', 'password', 'autocomplete="new-password"') ?><button class="btn btn-p">Save account</button></form></div>

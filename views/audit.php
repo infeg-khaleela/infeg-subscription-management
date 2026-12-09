@@ -1,0 +1,3 @@
+<div class="card overflow-x-auto"><table class="tbl"><thead class="bg-sky-50 text-slate-600"><tr><th class="th">When</th><th class="th">Admin</th><th class="th">Action</th><th class="th">Detail</th></tr></thead><tbody>
+<?php foreach ($logs as $l): ?><tr class="border-t"><td class="td whitespace-nowrap"><?= e($l['created_at']) ?></td><td class="td"><?= e($l['username']) ?></td><td class="td font-mono text-xs"><?= e($l['action']) ?></td><td class="td"><?= e($l['detail']) ?></td></tr><?php endforeach; ?>
+<?php if (!$logs): ?><tr><td colspan="4" class="p-8 text-center text-slate-500">No activity recorded yet.</td></tr><?php endif; ?></tbody></table></div>
